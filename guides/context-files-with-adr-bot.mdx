@@ -3,6 +3,10 @@ title: Context files with adr-bot
 description: Write architecture guidance tailored to your codebase into the file your coding agent reads at the start of every session.
 ---
 
+<Warning>
+`actual adr-bot` is deprecated and will be removed in a later release. To write a decision the checks enforce, use `actual adr create`. To have the checks enforce the ADRs adr-bot wrote under `docs/adr/`, run `actual adr normalize --all --legacy --dry-run` to see the change, then run it without `--dry-run`; it asks which ones to enforce. See [Write and draft decisions](/guides/write-and-draft-decisions).
+</Warning>
+
 `actual adr-bot` analyzes your repository, fetches the ADRs that apply to its languages and frameworks from Actual's ADR bank, tailors them to your codebase with an AI runner, and writes the result into the file your agent reads: `CLAUDE.md`, `AGENTS.md` or a Cursor rules file. Your agent then starts every session with that guidance in its context.
 
 adr-bot is separate from the checks. It changes no rule file, nothing runs it on its own, and the [`actual` skill](/plugin/skills/actual) runs it only when you ask, for example "Run adr-bot to write our ADRs into CLAUDE.md". It needs no Actual AI account or API key of its own; tailoring uses your configured runner.
