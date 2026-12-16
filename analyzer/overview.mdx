@@ -1,0 +1,66 @@
+---
+title: Actual AI Analyzer
+description: The GitHub App that reviews each pull request against your architecture decisions and reports the result as the Actual ADR Enforce check.
+---
+
+Actual AI Analyzer is Actual AI's GitHub App. Once it's installed on a repository and the repository is added in [Actual AI](https://app.actual.ai), it reviews every pull request against the repository's decisions, comments **ADR Enforce** with what it found and reports a check named **Actual ADR Enforce**. A ruleset that requires the check stops a pull request from merging until it passes.
+
+Set it up in this order. Each step ends with the result to expect before you go on.
+
+1. [Install the app](/analyzer/install) on your GitHub organization from Actual AI, and add its repositories in Actual AI.
+2. [Add the Enforce Checks ruleset](/analyzer/adr-enforce-ruleset) to each repository whose pull requests must pass the check.
+3. [Verify the setup](/analyzer/verify) with a test pull request.
+
+## What you need
+
+- An Actual AI account. Sign in at [app.actual.ai](https://app.actual.ai) with **Continue with GitHub**.
+- To be an owner of the GitHub organization, to install the app and change which repositories it can reach.
+- To be an admin of each repository, to add its ruleset.
+- Rulesets on your GitHub plan: GitHub Free has them on public repositories, and GitHub Pro, Team and Enterprise on private ones too.
+
+## Reference values
+
+The same for every organization. Use them exactly as written.
+
+| Setting | Value |
+|---|---|
+| GitHub App | **Actual AI Analyzer**, slug `actual-ai-analyzer`, at [github.com/apps/actual-ai-analyzer](https://github.com/apps/actual-ai-analyzer) |
+| GitHub App ID, `integration_id` in the GitHub API | `858478` |
+| Pull request comment author | `actual-ai-analyzer`, marked **Bot** |
+| Required check, `context` in the GitHub API | `Actual ADR Enforce` |
+| Check title when nothing breaches a decision | `No breach open` |
+| Ruleset | `Enforce Checks`, on the default branch (`~DEFAULT_BRANCH`) |
+| Actual AI's GitHub settings | [app.actual.ai/settings?section=integrations](https://app.actual.ai/settings?section=integrations) |
+
+## Permissions
+
+GitHub lists these on the install page, and the app asks for nothing else.
+
+| Permission | Access |
+|---|---|
+| Checks, contents, issues and pull requests | Read and write |
+| Commit statuses, merge queues and metadata | Read |
+| Email addresses (account permission) | Read |
+
+## With a coding agent or computer use
+
+Each step names the page to open, the control to use, the exact value and the result to expect, so a computer-use agent can follow it in a browser. Where the GitHub CLI can make or check a change, the step gives the `gh` command too. In URLs and commands, replace `ORG` with your GitHub organization and `REPO` with the repository's name.
+
+GitHub installs and uninstalls an app only from its web pages, and Actual AI connects GitHub only from its own, so those steps need a browser signed in as an organization owner.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Install the app" icon="download" href="/analyzer/install">
+    Install it from Actual AI and add your repositories.
+  </Card>
+  <Card title="Add the Enforce Checks ruleset" icon="shield-check" href="/analyzer/adr-enforce-ruleset">
+    Block merges until the Actual ADR Enforce check passes.
+  </Card>
+  <Card title="Verify the setup" icon="circle-check" href="/analyzer/verify">
+    Open a test pull request and read the check.
+  </Card>
+  <Card title="Uninstall the app" icon="trash" href="/analyzer/uninstall">
+    Remove it from one repository or from the organization.
+  </Card>
+</CardGroup>

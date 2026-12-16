@@ -1,0 +1,63 @@
+---
+title: Verify the setup
+description: Open a test pull request and confirm Actual AI Analyzer comments on it and reports the required Actual ADR Enforce check.
+---
+
+A test pull request shows the whole setup working: the app reaches the repository, Actual AI reviews it, and the ruleset requires the check. Run this after [installing the app](/analyzer/install) and [adding the ruleset](/analyzer/adr-enforce-ruleset).
+
+<Steps>
+  <Step title="Open a test pull request">
+    Open a pull request against the default branch with a small change, such as one new Markdown file, and put "do not merge" in its title. With the GitHub CLI, from a clone of the repository:
+
+    ```bash
+    git fetch origin
+    git switch -c analyzer-test origin/HEAD
+    echo "Analyzer test" > analyzer-test.md
+    git add analyzer-test.md
+    git commit -m "test: Actual ADR Enforce"
+    git push -u origin analyzer-test
+    gh pr create \
+      --title "test: Actual ADR Enforce (do not merge)" \
+      --body "Checks the Actual AI Analyzer setup."
+    ```
+  </Step>
+  <Step title="Read the comment">
+    Within about a minute, **actual-ai-analyzer**, marked **Bot**, comments **ADR Enforce** on the pull request with **Status: Analysis complete** and the results, and says how many of the repository's decisions it considered. A change as small as one new Markdown file usually reads **Results: No breaches**; anything else, see [When the check fails](#when-the-check-fails).
+  </Step>
+  <Step title="Read the check">
+    In the checks box at the bottom of the pull request, **Actual ADR Enforce** passes with "No breach open" and a **Required** badge. The badge means the Enforce Checks ruleset applies.
+
+    On the **Checks** tab, under **Actual AI Analyzer**, **Actual ADR Enforce** reads "succeeded" and "No breach open". **View more details on Actual AI Analyzer** opens the review in Actual AI.
+
+    From a terminal:
+
+    ```bash
+    gh pr checks --required
+    ```
+
+    Run it once the comment has appeared. It lists `Actual ADR Enforce` with `pass` and exits `0`. While the check is still running it lists `pending` and exits `8`; add `--watch` to wait for it to finish.
+  </Step>
+  <Step title="Clean up">
+    Close the pull request and delete its branch:
+
+    ```bash
+    gh pr close --delete-branch
+    ```
+  </Step>
+</Steps>
+
+## When the check doesn't appear
+
+While the ruleset is **Active** and the check is missing, no pull request can merge to the default branch. Check these in order:
+
+| What you see | What to do |
+|---|---|
+| No **Actual AI Analyzer** under repository **Settings → Integrations → GitHub Apps** | The installation can't reach the repository. [Add it](/analyzer/install#add-a-repository-later) |
+| The repository reads "Decisions only, until GitHub is connected" in Actual AI's **Settings → Repositories**, or isn't listed | Add it with **Add repositories** in **Settings → Integrations** |
+| The ruleset lists **Actual ADR Enforce** with **Any source**, and another check of that name passes | Set the source to **Actual AI Analyzer**, as in [Add the Enforce Checks ruleset](/analyzer/adr-enforce-ruleset) |
+
+To unblock merges while you look, [turn off the ruleset](/analyzer/uninstall#turn-off-the-ruleset-first), and set it back to **Active** once the check appears.
+
+## When the check fails
+
+**Actual ADR Enforce** fails when the pull request breaches one of the repository's decisions at or above the repository's **Severity**. The **ADR Enforce** comment lists each breach with its severity, decision, policy and file. Change the code to follow the decision, or update the decision in Actual AI if it no longer holds, then push again; the check runs on each new commit.

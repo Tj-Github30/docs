@@ -1,0 +1,142 @@
+---
+title: Add the Enforce Checks ruleset
+description: Add a GitHub ruleset that blocks merges to the default branch until Actual AI Analyzer reports the Actual ADR Enforce check as passing.
+---
+
+The Enforce Checks ruleset requires the **Actual ADR Enforce** check, reported by Actual AI Analyzer, on every change to the repository's default branch. It turns on nothing else, so it sits beside any rulesets or branch protection the repository already has.
+
+Add it after the app is [installed](/analyzer/install) on the repository and the repository is added in Actual AI: once the ruleset is **Active**, a pull request can't merge without the check, and only the app reports it. You need to be an admin of the repository. Repeat this page for each repository.
+
+## The settings
+
+Every other setting stays as GitHub leaves it, except the two **Branch lifecycle** rules GitHub checks for you, which you uncheck.
+
+| Setting | Value |
+|---|---|
+| Ruleset type | Branch ruleset |
+| Ruleset Name | `Enforce Checks` |
+| Enforcement status | **Active** |
+| Bypass list | Empty |
+| Target branches | **Include default branch** |
+| Require status checks to pass | Checked |
+| Required check | `Actual ADR Enforce`, source **Actual AI Analyzer** |
+| Require branches to be up to date before merging | Unchecked |
+| Do not require status checks on creation | Unchecked |
+| Every other rule | Unchecked |
+
+## Add it with the GitHub CLI
+
+This creates the same ruleset as the steps below. `integration_id` `858478` is Actual AI Analyzer, so no other app or workflow can pass the check by posting a status with the same name.
+
+```bash
+gh api -X POST repos/ORG/REPO/rulesets --input - <<'EOF'
+{
+  "name": "Enforce Checks",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {
+    "ref_name": {
+      "include": ["~DEFAULT_BRANCH"],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "Actual ADR Enforce",
+            "integration_id": 858478
+          }
+        ]
+      }
+    }
+  ]
+}
+EOF
+```
+
+GitHub answers with the new ruleset, including its `id`. If the repository already has a ruleset named `Enforce Checks`, GitHub refuses with `422`. Update that one instead: get its id with `gh api "repos/ORG/REPO/rulesets?includes_parents=false" --jq '.[] | select(.name == "Enforce Checks") | .id'`, then run the same command with `-X PUT repos/ORG/REPO/rulesets/ID` in place of `-X POST repos/ORG/REPO/rulesets`, where `ID` is that id. [Check the ruleset](#check-the-ruleset) shows how to confirm it.
+
+## Add it on GitHub
+
+<Steps>
+  <Step title="Open Rulesets">
+    Open `https://github.com/ORG/REPO/settings/rules` (repository **Settings → Rules → Rulesets**).
+  </Step>
+  <Step title="Start a branch ruleset">
+    Click **New ruleset**, then **New branch ruleset**.
+  </Step>
+  <Step title="Name it">
+    Type `Enforce Checks` in **Ruleset Name**.
+  </Step>
+  <Step title="Set Enforcement status to Active">
+    Click the **Enforcement status** dropdown, which shows **Disabled**, and choose **Active**. On GitHub Enterprise you can choose **Evaluate** to try the rule without blocking merges.
+  </Step>
+  <Step title="Leave the Bypass list empty">
+    Add no one under **Bypass list**. It reads **Bypass list is empty**, so nobody, admins included, can merge without the check.
+  </Step>
+  <Step title="Target the default branch">
+    Under **Target branches**, click **Add target**, then **Include default branch**. **Default** appears under the branch targeting criteria.
+  </Step>
+  <Step title="Uncheck Branch lifecycle">
+    GitHub checks **Restrict deletions** and **Block force pushes** for you. Uncheck both, so all seven rules under **Branch lifecycle** are unchecked.
+  </Step>
+  <Step title="Leave Peer review unchecked">
+    Leave **Require a pull request before merging** and **Automatically request Copilot code review** unchecked.
+  </Step>
+  <Step title="Check Require status checks to pass">
+    Under **Automated verification**, leave **Require deployments to succeed** unchecked and check **Require status checks to pass**.
+  </Step>
+  <Step title="Leave the additional settings unchecked">
+    Click **Show additional settings** if they're hidden. Leave **Require branches to be up to date before merging** and **Do not require status checks on creation** unchecked.
+  </Step>
+  <Step title="Add the Actual ADR Enforce check">
+    Click **Add checks** and type `Actual ADR Enforce`. Click the match; when the check has never run on the repository, the only one is **Add manually: Actual ADR Enforce**.
+
+    The check is listed with the source **Any source**.
+  </Step>
+  <Step title="Set the check's source">
+    Click **Any source** and choose **Actual AI Analyzer**. The row reads **Actual ADR Enforce** with the Actual AI Analyzer icon.
+  </Step>
+  <Step title="Leave the remaining rules unchecked">
+    Leave the five **Security & Quality** rules, **Require signed commits** and **Restrict commit metadata** unchecked.
+  </Step>
+  <Step title="Create">
+    Scroll to the bottom and click **Create**.
+
+    GitHub shows **Ruleset created**, an **Active** badge and "Applies to 1 target: " followed by the default branch's name. On **Rulesets**, **Enforce Checks** is listed with "1 branch rule • targeting 1 branch".
+  </Step>
+</Steps>
+
+## Check the ruleset
+
+```bash
+gh api repos/ORG/REPO/rules/branches/main \
+  --jq '.[]
+    | select(.type == "required_status_checks")
+    | .parameters.required_status_checks'
+```
+
+Replace `main` with the default branch's name. Among the lines it prints is `[{"context":"Actual ADR Enforce","integration_id":858478}]`. No such line means the ruleset isn't **Active** or doesn't target the default branch.
+
+Then [verify the setup](/analyzer/verify) with a test pull request.
+
+## Merge queues
+
+A repository whose default branch uses a merge queue needs the check on each merge queue entry too. Actual AI Analyzer reports **Actual ADR Enforce** on merge queue entries as well as on pull requests, so the same ruleset covers both and needs no other setting.
+
+## Settings in Actual AI
+
+What fails the check is set per repository in Actual AI, under [Settings → Repositories](https://app.actual.ai/settings?section=repositories), in the repository's **ADR Enforcement** section. Only owners and admins can change it.
+
+| Setting | Choice | What happens |
+|---|---|---|
+| **Mode** | **On** (default) | Actual comments on each pull request's breaches, and the check fails while a breach at or above **Severity** is open |
+| | **Off** | Actual doesn't review the repository's pull requests, and the check never fails |
+| **Severity** | **Required** | Breaches of MUST and MUST NOT rules fail the check |
+| | **Recommended** | Breaches of SHOULD and SHOULD NOT rules fail it too |

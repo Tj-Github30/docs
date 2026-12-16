@@ -54,6 +54,31 @@
         ]
       },
       {
+        "tab": "Actual AI Analyzer",
+        "groups": [
+          {
+            "group": "Actual AI Analyzer",
+            "pages": [
+              "analyzer/overview"
+            ]
+          },
+          {
+            "group": "Install and uninstall",
+            "pages": [
+              "analyzer/install",
+              "analyzer/uninstall"
+            ]
+          },
+          {
+            "group": "ADR Enforce ruleset",
+            "pages": [
+              "analyzer/adr-enforce-ruleset",
+              "analyzer/verify"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Plugin reference",
         "groups": [
           {
