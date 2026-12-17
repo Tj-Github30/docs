@@ -57,20 +57,20 @@
         "tab": "Actual AI Analyzer",
         "groups": [
           {
-            "group": "Actual AI Analyzer",
+            "group": "Get started",
             "pages": [
               "analyzer/overview"
             ]
           },
           {
-            "group": "Install and uninstall",
+            "group": "Setup",
             "pages": [
               "analyzer/install",
               "analyzer/uninstall"
             ]
           },
           {
-            "group": "ADR Enforce ruleset",
+            "group": "Configuration",
             "pages": [
               "analyzer/adr-enforce-ruleset",
               "analyzer/verify"
