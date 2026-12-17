@@ -10,17 +10,9 @@ Add it after the app is [installed](/analyzer/install) on the repository and the
 
 ## The settings
 
-<Prompt description="**Terminal, read-only:** check an existing ruleset against this table." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal** · Check a ruleset" actions={["copy", "cursor"]}>
 Check whether ORG/REPO's Enforce Checks ruleset matches "The settings" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset.md`. Run `gh api "repos/ORG/REPO/rulesets?includes_parents=false"` to find the ruleset named Enforce Checks, then `gh api repos/ORG/REPO/rulesets/ID` with its id. It should have: enforcement "active"; no bypass actors; target ~DEFAULT_BRANCH; one rule, of type required_status_checks, with context "Actual ADR Enforce", integration_id 858478, strict_required_status_checks_policy false and do_not_enforce_on_create false. Change nothing. Report each difference.
 </Prompt>
-
-<Accordion title="Show the prompt">
-
-```text wrap
-Check whether ORG/REPO's Enforce Checks ruleset matches "The settings" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset.md`. Run `gh api "repos/ORG/REPO/rulesets?includes_parents=false"` to find the ruleset named Enforce Checks, then `gh api repos/ORG/REPO/rulesets/ID` with its id. It should have: enforcement "active"; no bypass actors; target ~DEFAULT_BRANCH; one rule, of type required_status_checks, with context "Actual ADR Enforce", integration_id 858478, strict_required_status_checks_policy false and do_not_enforce_on_create false. Change nothing. Report each difference.
-```
-
-</Accordion>
 
 Every other setting stays as GitHub leaves it, except the two **Branch lifecycle** rules GitHub checks for you, which you uncheck.
 
@@ -39,17 +31,9 @@ Every other setting stays as GitHub leaves it, except the two **Branch lifecycle
 
 ## Add it on GitHub
 
-<Prompt description="**Computer use:** add the ruleset in GitHub's ruleset editor. Needs a browser signed in as a repository admin." actions={["copy", "cursor"]}>
+<Prompt description="**Computer use** · Create the ruleset" actions={["copy", "cursor"]}>
 Add the Enforce Checks ruleset to ORG/REPO in a browser, following every step of "Add it on GitHub" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset.md`. Use a browser signed in as an admin of ORG/REPO, and do the steps in order. Leave every setting the page doesn't name as GitHub leaves it, except the two Branch lifecycle rules, which you uncheck. Set the check's source to Actual AI Analyzer, not Any source. Before you click Create, compare the page with the table in "The settings" and tell me any difference. Done when GitHub shows "Ruleset created" with an Active badge. If you can't drive a browser, follow `https://docs.actual.ai/analyzer/adr-enforce-ruleset-cli.md` instead.
 </Prompt>
-
-<Accordion title="Show the prompt">
-
-```text wrap
-Add the Enforce Checks ruleset to ORG/REPO in a browser, following every step of "Add it on GitHub" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset.md`. Use a browser signed in as an admin of ORG/REPO, and do the steps in order. Leave every setting the page doesn't name as GitHub leaves it, except the two Branch lifecycle rules, which you uncheck. Set the check's source to Actual AI Analyzer, not Any source. Before you click Create, compare the page with the table in "The settings" and tell me any difference. Done when GitHub shows "Ruleset created" with an Active badge. If you can't drive a browser, follow `https://docs.actual.ai/analyzer/adr-enforce-ruleset-cli.md` instead.
-```
-
-</Accordion>
 
 The screenshots show the ruleset on `actual-software/actual-cli`, with a red box around each control to use or setting to check. One shows a ruleset that was already saved, so its button reads **Save changes**; on a new ruleset the button reads **Create**.
 

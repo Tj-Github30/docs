@@ -213,18 +213,12 @@
   }
 }
 
-/* Prompt cards (analyzer pages). The card and its Show the prompt accordion read as one block. */
-.prompt:has(+ details.accordion) {
-  margin-bottom: 0;
-  border-bottom-width: 0;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.prompt + details.accordion {
-  margin-top: 0;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+/* Prompt cards (analyzer pages): one thin row with the label and its buttons. */
+.prompt {
+  margin-top: 12px;
+  margin-bottom: 16px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 12px;
 }
 
 /* Login in the navbar is the page's one highlighted button, so the copy button is outlined like Open in Cursor. */

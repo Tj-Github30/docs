@@ -14,7 +14,7 @@ Set it up in this order. Each step ends with the result to expect before you go 
 
 ## What you need
 
-<Prompt description="**Terminal, read-only:** check your GitHub role on the organization and on each repository." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal** · Check your GitHub access" actions={["copy", "cursor"]}>
 Check that I can set up the Actual AI Analyzer GitHub App, following "What you need" in `https://docs.actual.ai/analyzer/overview.md`. My GitHub organization is ORG and the repositories are REPO; ask me for them if I haven't said.
 
 1. Run `gh auth status` and note the signed-in account.
@@ -23,20 +23,6 @@ Check that I can set up the Actual AI Analyzer GitHub App, following "What you n
 
 Change nothing. Report each check as pass or fail, and what to fix for each failure.
 </Prompt>
-
-<Accordion title="Show the prompt">
-
-```text wrap
-Check that I can set up the Actual AI Analyzer GitHub App, following "What you need" in `https://docs.actual.ai/analyzer/overview.md`. My GitHub organization is ORG and the repositories are REPO; ask me for them if I haven't said.
-
-1. Run `gh auth status` and note the signed-in account.
-2. Run `gh api orgs/ORG/memberships/USERNAME --jq .role` with that account. "admin" means organization owner.
-3. For each repository, run `gh api repos/ORG/REPO --jq .permissions.admin`. "true" means repository admin.
-
-Change nothing. Report each check as pass or fail, and what to fix for each failure.
-```
-
-</Accordion>
 
 - An Actual AI account. Sign in at [app.actual.ai](https://app.actual.ai) with **Continue with GitHub**.
 - To be an owner of the GitHub organization, to install the app and change which repositories it can reach.
@@ -45,17 +31,9 @@ Change nothing. Report each check as pass or fail, and what to fix for each fail
 
 ## Reference values
 
-<Prompt description="**Terminal, read-only:** confirm the app ID on GitHub is `858478`." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal** · Confirm the app ID" actions={["copy", "cursor"]}>
 Read "Reference values" in `https://docs.actual.ai/analyzer/overview.md`. Run `gh api apps/actual-ai-analyzer --jq .id` and confirm it prints 858478. Use the values on that page exactly as written in every later step, especially the check name `Actual ADR Enforce` and the app ID 858478. Change nothing, and report whether the app ID matched.
 </Prompt>
-
-<Accordion title="Show the prompt">
-
-```text wrap
-Read "Reference values" in `https://docs.actual.ai/analyzer/overview.md`. Run `gh api apps/actual-ai-analyzer --jq .id` and confirm it prints 858478. Use the values on that page exactly as written in every later step, especially the check name `Actual ADR Enforce` and the app ID 858478. Change nothing, and report whether the app ID matched.
-```
-
-</Accordion>
 
 The same for every organization. Use them exactly as written.
 
@@ -71,17 +49,9 @@ The same for every organization. Use them exactly as written.
 
 ## Permissions
 
-<Prompt description="**Terminal, read-only:** compare the app's permissions on GitHub with this list." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal** · Compare the permissions" actions={["copy", "cursor"]}>
 Run `gh api apps/actual-ai-analyzer --jq .permissions` and compare the result with "Permissions" in `https://docs.actual.ai/analyzer/overview.md:` checks, contents, issues and pull_requests are write; statuses, merge_queues, metadata and emails are read. Change nothing. Report any difference, and tell me to stop before installing if there is one.
 </Prompt>
-
-<Accordion title="Show the prompt">
-
-```text wrap
-Run `gh api apps/actual-ai-analyzer --jq .permissions` and compare the result with "Permissions" in `https://docs.actual.ai/analyzer/overview.md:` checks, contents, issues and pull_requests are write; statuses, merge_queues, metadata and emails are read. Change nothing. Report any difference, and tell me to stop before installing if there is one.
-```
-
-</Accordion>
 
 GitHub lists these on the install page, and the app asks for nothing else.
 
@@ -93,7 +63,7 @@ GitHub lists these on the install page, and the app asks for nothing else.
 
 ## Set it up with a coding agent
 
-<Prompt description="**Computer use and terminal:** run the whole setup page by page. Needs a browser signed in as a GitHub organization owner." actions={["copy", "cursor"]}>
+<Prompt description="**Computer use** · Run the whole setup" actions={["copy", "cursor"]}>
 Set up the Actual AI Analyzer GitHub App for my GitHub organization ORG and the repositories REPO; ask me for them if I haven't said. Follow these pages in order, and read each one as Markdown before you act:
 
 1. `https://docs.actual.ai/analyzer/overview.md`, checking "What you need"
@@ -111,29 +81,6 @@ Rules:
 
 When you finish, report for each repository: the installation covers it, its Enforce Checks ruleset is Active, and its test pull request's Actual ADR Enforce check passed.
 </Prompt>
-
-<Accordion title="Show the prompt">
-
-```text wrap
-Set up the Actual AI Analyzer GitHub App for my GitHub organization ORG and the repositories REPO; ask me for them if I haven't said. Follow these pages in order, and read each one as Markdown before you act:
-
-1. `https://docs.actual.ai/analyzer/overview.md`, checking "What you need"
-2. `https://docs.actual.ai/analyzer/install.md`
-3. `https://docs.actual.ai/analyzer/adr-enforce-ruleset-cli.md`, once for each repository
-4. `https://docs.actual.ai/analyzer/verify.md`, once for each repository
-
-Rules:
-
-- Use the exact names and values the pages give, and don't change any other GitHub or Actual AI setting.
-- Installing the app happens in a browser signed in to Actual AI and GitHub as an owner of ORG. If you can't drive a browser, stop at that step, tell me what to do, and continue once I say it's done.
-- Add a repository's ruleset only after the app reaches it and it's added in Actual AI.
-- Ask me before any step that removes access or deletes something.
-- After each step, check the result the page says to expect. If it differs, stop and tell me what you saw.
-
-When you finish, report for each repository: the installation covers it, its Enforce Checks ruleset is Active, and its test pull request's Actual ADR Enforce check passed.
-```
-
-</Accordion>
 
 Each section on these pages starts with a prompt you can copy into a coding agent, such as Claude Code, Codex or Cursor, or open in one with **Open in**. The prompt below runs the whole setup. **Copy page** at the top of each page copies the page as Markdown, and **View as Markdown** opens it as plain text.
 
