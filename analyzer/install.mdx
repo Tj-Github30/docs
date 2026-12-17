@@ -1,0 +1,203 @@
+---
+title: Install the app
+description: Install the Actual AI Analyzer GitHub App on your organization from Actual AI, choose its repositories and add them in Actual AI.
+---
+
+Start the install in Actual AI, not on GitHub. Actual AI sends GitHub a token when it opens the install page, and GitHub hands it back after the install, which is how Actual AI links the installation to your Actual AI organization. An install started from [github.com/apps/actual-ai-analyzer](https://github.com/apps/actual-ai-analyzer) comes back without the token, so Actual AI refuses it with `error=missing_state` and doesn't link the installation.
+
+You need to be an owner of the GitHub organization. If the app is already installed and you only want to give it another repository, go to [Add a repository later](#add-a-repository-later). The screenshots show the setup on the `actual-software` organization and its `actual-cli` repository, with a red box around each control to use.
+
+## Install the Actual AI GitHub App
+
+<Prompt description="**Computer use** · Install to GitHub" actions={["copy", "cursor"]}>
+Install the Actual AI Analyzer GitHub App on my GitHub organization ORG for the repositories REPO, following "Install the Actual AI GitHub App" in `https://docs.actual.ai/analyzer/install.md`.
+
+- Start at `https://app.actual.ai`, not on GitHub: an install started on GitHub isn't linked to Actual AI.
+- Use a browser signed in as an owner of ORG. If you can't drive a browser, tell me each step to do instead.
+- Choose "Only select repositories" and pick exactly REPO, unless I said all repositories.
+- After installing, add each repository in Actual AI with "Add repositories".
+
+Done when Settings → Integrations lists ORG with a Disconnect button, and Settings → Repositories lists each repository without "Decisions only, until GitHub is connected". Report what you saw.
+</Prompt>
+
+<Steps>
+  <Step title="Sign in to Actual AI">
+    Open [app.actual.ai](https://app.actual.ai) and click **Continue with GitHub**, with a GitHub account that owns the organization you're installing on.
+
+    ![Actual AI sign-in page with Continue with GitHub](/images/analyzer/actual-sign-in.png)
+  </Step>
+  <Step title="Open the GitHub connection">
+    A new Actual AI organization opens setup. Fill in **Name your organization** and continue; on the **Connect GitHub** step, click **Connect GitHub**.
+
+    In an existing Actual AI organization, first check you're in the right one: if you belong to more than one, click the organization name at the top left and choose it, since organizations don't share repositories or reviews.
+
+    ![Choosing the Actual AI organization from the menu at the top left](/images/analyzer/actual-choose-org.png)
+
+    Then open [app.actual.ai/settings?section=integrations](https://app.actual.ai/settings?section=integrations) (**Settings → Integrations**) and, under **GitHub**, click the first of these you see:
+
+    | You see | Click |
+    |---|---|
+    | Your GitHub organization with a **Disconnected** tag | **Reconnect** on its row. It keeps the repositories Actual AI already reviews |
+    | "No account connected yet." | **Connect GitHub** |
+    | Other GitHub accounts, but not this one | **Connect another GitHub account** |
+
+    ![Settings, Integrations, with Reconnect next to a disconnected GitHub organization](/images/analyzer/actual-integrations-reconnect.png)
+
+    GitHub opens the **Install Actual AI Analyzer** page.
+  </Step>
+  <Step title="Choose the organization">
+    Click your organization. One without the app shows an arrow, and the page then reads **Install on your organization** with your organization's name, and a **for these repositories** choice.
+
+    ![Choosing the organization to install Actual AI Analyzer on](/images/analyzer/install-choose-account.png)
+
+    One that already has the app shows **Configure**. Click it, choose repositories under **Repository access** as in the next step, click **Save**, and continue at **Check the connection**.
+  </Step>
+  <Step title="Choose repository access">
+    GitHub selects **All repositories**, which gives the app every repository the organization has now or creates later. Keep it only when Actual AI should review all of them.
+
+    ![Repository access, with All repositories selected](/images/analyzer/install-repository-access.png)
+
+    Otherwise pick repositories one by one:
+
+    1. Select **Only select repositories**. A **Select repositories** button appears.
+
+       ![Only select repositories chosen, with the Select repositories button](/images/analyzer/install-only-select.png)
+
+    2. Click **Select repositories** and type a repository's name, such as `actual-cli`.
+    3. Click the result that is exactly `ORG/REPO`. A name that only starts the same, such as `actual-cli-site`, is another repository.
+
+       ![The repository picker with actual-software/actual-cli](/images/analyzer/install-repository-picker.png)
+
+    4. Repeat for each repository.
+
+    The page shows **Selected N repositories** with each one listed. **Install** stays disabled until you select at least one.
+
+    ![Selected 10 repositories, each listed](/images/analyzer/install-repositories-selected.png)
+  </Step>
+  <Step title="Install">
+    Check the permissions against [Permissions](/analyzer/overview#permissions), then click **Install**.
+
+    ![The app's permissions and the Install button](/images/analyzer/install-permissions.png)
+
+    GitHub returns you to **Settings → Integrations** in Actual AI, or to the **Add repositories** step of a new organization's setup.
+  </Step>
+  <Step title="Check the connection">
+    On **Settings → Integrations**, under **GitHub**, your organization is listed with a **Disconnect** button and no **Disconnected** tag. Below it are the repositories Actual AI reviews for it, or "No repositories added yet."
+
+    ![The GitHub organization connected, with its repositories listed](/images/analyzer/actual-connected.png)
+  </Step>
+  <Step title="Add the repositories in Actual AI">
+    GitHub access alone doesn't make Actual AI review a repository. On **Settings → Integrations**, click **Add repositories**; in a new organization's setup, the **Add repositories** step shows the same list.
+
+    1. The dialog lists the repositories the app can reach that Actual AI doesn't review yet. Check each one to add.
+    2. Click the button that counts them, such as **Add 1 repository** (in setup, **Add and continue**).
+
+       ![The Add repositories dialog with actual-cli checked and Add 1 repository](/images/analyzer/actual-add-repositories.png)
+
+    3. When each repository shows **Added**, click **Done**.
+
+       ![actual-cli marked Added, with the Done button](/images/analyzer/actual-repository-added.png)
+
+    On [app.actual.ai/settings?section=repositories](https://app.actual.ai/settings?section=repositories) (**Settings → Repositories**), each one reads "Not checked yet" until Actual AI first reviews it. One that reads "Decisions only, until GitHub is connected" isn't linked to the installation: check that the installation can reach it, then add it again.
+  </Step>
+</Steps>
+
+Next, [add the Enforce Checks ruleset](/analyzer/adr-enforce-ruleset).
+
+## Add a repository later
+
+<Prompt description="**Computer use** · Grant repository access" actions={["copy", "cursor"]}>
+Give the Actual AI Analyzer GitHub App access to ORG/REPO and add it in Actual AI, following "Add a repository later" in `https://docs.actual.ai/analyzer/install.md`. Use a browser signed in as an owner of ORG. In ORG's Settings, under Third-party Access, click GitHub Apps, then Configure next to "Actual AI Analyzer" (not an app whose name adds "Staging"), add only ORG/REPO under Repository access and click Save. Leave the other repositories as they are. Then add it in Actual AI with "Add repositories". Done when the installation lists ORG/REPO and Actual AI's Settings → Repositories lists it. Report what you saw.
+</Prompt>
+
+When the installation uses **Only select repositories**, give it the repository on GitHub, then add it in Actual AI.
+
+<Steps>
+  <Step title="Open the organization's settings">
+    On GitHub, open your organization's page and click **Settings**.
+
+    ![The organization's Settings tab](/images/analyzer/org-settings-tab.png)
+
+    In the sidebar, under **Third-party Access**, click **GitHub Apps**.
+
+    ![GitHub Apps under Third-party Access in the organization's sidebar](/images/analyzer/org-installed-apps-nav.png)
+  </Step>
+  <Step title="Open the installation">
+    Click **Configure** next to **Actual AI Analyzer**. Other apps can have similar names, such as ones ending in "Staging"; pick the one named exactly **Actual AI Analyzer**.
+
+    ![Configure next to Actual AI Analyzer in the installed apps list](/images/analyzer/org-installed-apps-list.png)
+
+    The page heading reads **Actual AI Analyzer** and lists its permissions.
+
+    ![The Actual AI Analyzer installation page](/images/analyzer/installation-overview.png)
+  </Step>
+  <Step title="Select the repository">
+    Scroll to **Repository access**. With **All repositories** selected, the app already has the repository; skip to the last step.
+
+    ![The installation's Repository access section](/images/analyzer/installation-repository-access.png)
+
+    Otherwise click **Select repositories** and type the repository's name.
+
+    ![The Select repositories picker with a name typed](/images/analyzer/installation-select-repositories.png)
+
+    Click the result that is exactly `ORG/REPO`.
+
+    ![Picking actual-software/actual-cli from the search results](/images/analyzer/installation-pick-repository.png)
+
+    It joins the list below, and the count goes up by one.
+
+    ![actual-cli in the selected list, now 10 repositories](/images/analyzer/installation-repository-selected.png)
+  </Step>
+  <Step title="Save">
+    Click **Save**. GitHub saves the change, then sends you on to Actual AI; sign in if it asks. The page you land on doesn't matter, since the change is already saved on GitHub.
+
+    ![The Save button under Repository access](/images/analyzer/installation-save.png)
+  </Step>
+  <Step title="Add it in Actual AI">
+    Add the repository with **Add repositories**, as in [Install the Actual AI GitHub App](#install-the-actual-ai-github-app).
+  </Step>
+</Steps>
+
+## Check the install
+
+<Prompt description="**Terminal** · Verify on GitHub" actions={["copy", "cursor"]}>
+Check that the Actual AI Analyzer GitHub App is installed on ORG and reaches REPO, following "Check the install" in `https://docs.actual.ai/analyzer/install.md`. Run the `gh api --paginate orgs/ORG/installations` command from that section exactly as written. If it answers 403, ask me before running `gh auth refresh -h github.com -s admin:org`. If you can drive a browser, also open REPO's Settings, then GitHub Apps under Integrations, and check Actual AI Analyzer is listed. Change nothing. Report the installation id, whether it covers all repositories or selected ones, and whether REPO is listed.
+</Prompt>
+
+On the repository's page on GitHub, click **Settings**.
+
+![The repository's Settings tab](/images/analyzer/repo-settings-tab.png)
+
+In the sidebar, under **Integrations**, click **GitHub Apps**.
+
+![GitHub Apps under Integrations in the repository's sidebar](/images/analyzer/repo-github-apps-nav.png)
+
+**Actual AI Analyzer** is listed, and its **Configure** button opens the organization's installation.
+
+![Actual AI Analyzer listed on the repository](/images/analyzer/repo-github-apps.png)
+
+On the installation page, the repository appears in the list under **Repository access**.
+
+![actual-cli in the installation's repository list](/images/analyzer/installation-repository-list.png)
+
+An organization owner can check from a terminal with the GitHub CLI:
+
+```bash
+gh api --paginate orgs/ORG/installations \
+  --jq '.installations[]
+    | select(.app_slug == "actual-ai-analyzer")
+    | {id, repository_selection}'
+```
+
+It prints one line with the installation's `id` and its `repository_selection`, `all` or `selected`. No line means the app isn't installed on `ORG`. If GitHub answers `403`, run `gh auth refresh -h github.com -s admin:org` and try again.
+
+The organization's audit log records each change. In your organization's **Settings**, under **Archive**, click **Logs**, then **Audit log**, and search `action:integration_installation`:
+
+| Entry | When |
+|---|---|
+| `integration_installation.create` | The app was installed |
+| `integration_installation.repositories_added` | Repositories were added to the installation, with their names |
+| `integration_installation.repositories_removed` | Repositories were removed from it |
+| `integration_installation.destroy` | The app was uninstalled |
+
+![The audit log entry for adding actual-cli to Actual AI Analyzer](/images/analyzer/audit-log.png)

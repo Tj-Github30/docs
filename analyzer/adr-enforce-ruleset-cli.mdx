@@ -1,0 +1,71 @@
+---
+title: Add the ruleset with the GitHub CLI
+sidebarTitle: Create with the GitHub CLI
+description: Create the Enforce Checks ruleset with one GitHub CLI command, and check it's in force.
+---
+
+The command below makes the same ruleset as [Add the ruleset on GitHub](/analyzer/adr-enforce-ruleset), so a coding agent can add it without a browser. Run it after the app is [installed](/analyzer/install) on the repository and the repository is added in Actual AI. You need to be an admin of the repository, and `gh` signed in as you. Replace `ORG` and `REPO`, and run it once for each repository.
+
+## Create the ruleset
+
+<Prompt description="**Terminal** · Create with gh" actions={["copy", "cursor"]}>
+Add the Enforce Checks ruleset to ORG/REPO with the GitHub CLI, following "Create the ruleset" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset-cli.md`.
+
+1. Check that the app reaches the repository and it's added in Actual AI, as `https://docs.actual.ai/analyzer/install.md` shows. If not, stop and tell me.
+2. Run the `gh api -X POST` command from that section exactly as written, with only ORG and REPO replaced.
+3. If GitHub answers 422 because a ruleset named Enforce Checks exists, show me that ruleset and ask before you update it.
+4. Run the command in "Check the ruleset" on the same page and report its output.
+</Prompt>
+
+This creates the same ruleset as [Add the ruleset on GitHub](/analyzer/adr-enforce-ruleset). `integration_id` `858478` is Actual AI Analyzer, so no other app or workflow can pass the check by posting a status with the same name.
+
+```bash
+gh api -X POST repos/ORG/REPO/rulesets --input - <<'EOF'
+{
+  "name": "Enforce Checks",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {
+    "ref_name": {
+      "include": ["~DEFAULT_BRANCH"],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "Actual ADR Enforce",
+            "integration_id": 858478
+          }
+        ]
+      }
+    }
+  ]
+}
+EOF
+```
+
+GitHub answers with the new ruleset, including its `id`. If the repository already has a ruleset named `Enforce Checks`, GitHub refuses with `422`. Update that one instead: get its id with `gh api "repos/ORG/REPO/rulesets?includes_parents=false" --jq '.[] | select(.name == "Enforce Checks") | .id'`, then run the same command with `-X PUT repos/ORG/REPO/rulesets/ID` in place of `-X POST repos/ORG/REPO/rulesets`, where `ID` is that id.
+
+## Check the ruleset
+
+<Prompt description="**Terminal** · Verify with gh" actions={["copy", "cursor"]}>
+Check that the Enforce Checks ruleset is in force on ORG/REPO, following "Check the ruleset" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset-cli.md`. Find the default branch with `gh api repos/ORG/REPO --jq .default_branch`, then run that section's command with it in place of main. Change nothing. Report pass if the output includes context "Actual ADR Enforce" with integration_id 858478, and fail otherwise.
+</Prompt>
+
+```bash
+gh api repos/ORG/REPO/rules/branches/main \
+  --jq '.[]
+    | select(.type == "required_status_checks")
+    | .parameters.required_status_checks'
+```
+
+Replace `main` with the default branch's name. Among the lines it prints is `[{"context":"Actual ADR Enforce","integration_id":858478}]`. No such line means the ruleset isn't **Active** or doesn't target the default branch.
+
+Then [verify the setup](/analyzer/verify) with a test pull request.

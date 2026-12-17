@@ -1,0 +1,135 @@
+---
+title: Add the Enforce Checks ruleset
+sidebarTitle: Create in GitHub settings
+description: Add a GitHub ruleset that blocks merges to the default branch until Actual AI Analyzer reports the Actual ADR Enforce check as passing.
+---
+
+The Enforce Checks ruleset requires the **Actual ADR Enforce** check, reported by Actual AI Analyzer, on every change to the repository's default branch. It turns on nothing else, so it sits beside any rulesets or branch protection the repository already has.
+
+Add it after the app is [installed](/analyzer/install) on the repository and the repository is added in Actual AI: once the ruleset is **Active**, a pull request can't merge without the check, and only the app reports it. You need to be an admin of the repository. Repeat this page for each repository, or [add it with the GitHub CLI](/analyzer/adr-enforce-ruleset-cli) instead.
+
+## The settings
+
+<Prompt description="**Terminal** · Audit an existing ruleset" actions={["copy", "cursor"]}>
+Check whether ORG/REPO's Enforce Checks ruleset matches "The settings" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset.md`. Run `gh api "repos/ORG/REPO/rulesets?includes_parents=false"` to find the ruleset named Enforce Checks, then `gh api repos/ORG/REPO/rulesets/ID` with its id. It should have: enforcement "active"; no bypass actors; target ~DEFAULT_BRANCH; one rule, of type required_status_checks, with context "Actual ADR Enforce", integration_id 858478, strict_required_status_checks_policy false and do_not_enforce_on_create false. Change nothing. Report each difference.
+</Prompt>
+
+Every other setting stays as GitHub leaves it, except the two **Branch lifecycle** rules GitHub checks for you, which you uncheck.
+
+| Setting | Value |
+|---|---|
+| Ruleset type | Branch ruleset |
+| Ruleset Name | `Enforce Checks` |
+| Enforcement status | **Active** |
+| Bypass list | Empty |
+| Target branches | **Include default branch** |
+| Require status checks to pass | Checked |
+| Required check | `Actual ADR Enforce`, source **Actual AI Analyzer** |
+| Require branches to be up to date before merging | Unchecked |
+| Do not require status checks on creation | Unchecked |
+| Every other rule | Unchecked |
+
+## Add it on GitHub
+
+<Prompt description="**Computer use** · Create in the ruleset editor" actions={["copy", "cursor"]}>
+Add the Enforce Checks ruleset to ORG/REPO in a browser, following every step of "Add it on GitHub" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset.md`. Use a browser signed in as an admin of ORG/REPO, and do the steps in order. Leave every setting the page doesn't name as GitHub leaves it, except the two Branch lifecycle rules, which you uncheck. Set the check's source to Actual AI Analyzer, not Any source. Before you click Create, compare the page with the table in "The settings" and tell me any difference. Done when GitHub shows "Ruleset created" with an Active badge. If you can't drive a browser, follow `https://docs.actual.ai/analyzer/adr-enforce-ruleset-cli.md` instead.
+</Prompt>
+
+The screenshots show the ruleset on `actual-software/actual-cli`, with a red box around each control to use or setting to check. One shows a ruleset that was already saved, so its button reads **Save changes**; on a new ruleset the button reads **Create**.
+
+<Steps>
+  <Step title="Open Rulesets">
+    On the repository's page on GitHub, click **Settings**. In the sidebar, under **Code, planning, and automation**, open **Rulesets** and click **Rulesets** below it.
+
+    ![Rules, then Rulesets, in the repository settings sidebar](/images/analyzer/ruleset-rulesets-nav.png)
+  </Step>
+  <Step title="Start a branch ruleset">
+    Click **New ruleset**, then **New branch ruleset**.
+
+    ![The New ruleset button](/images/analyzer/ruleset-new.png)
+
+    ![New branch ruleset in the New ruleset menu](/images/analyzer/ruleset-new-branch.png)
+  </Step>
+  <Step title="Name it">
+    Type `Enforce Checks` in **Ruleset Name**.
+
+    ![Enforce Checks typed in Ruleset Name](/images/analyzer/ruleset-name.png)
+  </Step>
+  <Step title="Set Enforcement status to Active">
+    Click the **Enforcement status** dropdown, which shows **Disabled**, and choose **Active**. On GitHub Enterprise you can choose **Evaluate** to try the rule without blocking merges.
+
+    ![Enforcement status set to Active](/images/analyzer/ruleset-enforcement-active.png)
+  </Step>
+  <Step title="Leave the Bypass list empty">
+    Add no one under **Bypass list**. It reads **Bypass list is empty**, so nobody, admins included, can merge without the check.
+
+    ![Bypass list is empty](/images/analyzer/ruleset-bypass-empty.png)
+  </Step>
+  <Step title="Target the default branch">
+    Under **Target branches**, click **Add target**, then **Include default branch**. **Default** appears under the branch targeting criteria.
+
+    ![Include default branch in the Add target menu](/images/analyzer/ruleset-target-default.png)
+
+    ![Default listed under the branch targeting criteria](/images/analyzer/ruleset-target-added.png)
+  </Step>
+  <Step title="Uncheck Branch lifecycle">
+    GitHub checks **Restrict deletions** and **Block force pushes** for you. Uncheck both, so all seven rules under **Branch lifecycle** are unchecked.
+
+    ![All seven Branch lifecycle rules unchecked](/images/analyzer/ruleset-branch-lifecycle.png)
+  </Step>
+  <Step title="Leave Peer review unchecked">
+    Leave **Require a pull request before merging** and **Automatically request Copilot code review** unchecked.
+
+    ![Require a pull request before merging and Copilot code review unchecked](/images/analyzer/ruleset-peer-review.png)
+  </Step>
+  <Step title="Check Require status checks to pass">
+    Under **Automated verification**, leave **Require deployments to succeed** unchecked and check **Require status checks to pass**.
+
+    ![Require status checks to pass checked](/images/analyzer/ruleset-require-status-checks.png)
+  </Step>
+  <Step title="Leave the additional settings unchecked">
+    Click **Show additional settings** if they're hidden. Leave **Require branches to be up to date before merging** and **Do not require status checks on creation** unchecked.
+
+    ![The Show additional settings link](/images/analyzer/ruleset-show-additional.png)
+
+    ![The two additional settings unchecked, with the finished required check below](/images/analyzer/ruleset-additional-unchecked.png)
+  </Step>
+  <Step title="Add the Actual ADR Enforce check">
+    Click **Add checks** and type `Actual ADR Enforce`. Click the match; when the check has never run on the repository, the only one is **Add manually: Actual ADR Enforce**.
+
+    The check is listed with the source **Any source**.
+
+    ![Add manually: Actual ADR Enforce in the Add checks search](/images/analyzer/ruleset-add-check.png)
+
+    ![Actual ADR Enforce listed with Any source](/images/analyzer/ruleset-check-any-source.png)
+  </Step>
+  <Step title="Set the check's source">
+    Click **Any source** and choose **Actual AI Analyzer**. The row reads **Actual ADR Enforce** with the Actual AI Analyzer icon.
+
+    ![Actual AI Analyzer chosen in the source menu](/images/analyzer/ruleset-check-source.png)
+
+    ![Actual ADR Enforce with the Actual AI Analyzer icon](/images/analyzer/ruleset-check-source-set.png)
+  </Step>
+  <Step title="Leave the remaining rules unchecked">
+    Leave the five **Security & Quality** rules, **Require signed commits** and **Restrict commit metadata** unchecked.
+
+    ![The five Security & Quality rules unchecked](/images/analyzer/ruleset-security-quality.png)
+
+    ![Require signed commits and Restrict commit metadata unchecked](/images/analyzer/ruleset-commit-metadata.png)
+  </Step>
+  <Step title="Create">
+    Scroll to the bottom and click **Create**.
+
+    ![The Create button at the bottom of the page](/images/analyzer/ruleset-create.png)
+
+    GitHub shows **Ruleset created**, an **Active** badge and "Applies to 1 target: " followed by the default branch's name.
+
+    ![Ruleset created, with the Active badge](/images/analyzer/ruleset-created.png)
+
+    On **Rulesets**, **Enforce Checks** is listed with "1 branch rule • targeting 1 branch".
+
+    ![Enforce Checks in the Rulesets list](/images/analyzer/ruleset-list.png)
+  </Step>
+</Steps>
+
+Then [verify the setup](/analyzer/verify) with a test pull request. To check the ruleset from a terminal, see [Check the ruleset](/analyzer/adr-enforce-ruleset-cli#check-the-ruleset).
