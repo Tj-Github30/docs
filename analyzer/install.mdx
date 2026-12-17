@@ -9,7 +9,7 @@ You need to be an owner of the GitHub organization. If the app is already instal
 
 ## Install from Actual AI
 
-<Prompt description="**Computer use** · Install from Actual AI" actions={["copy", "cursor"]}>
+<Prompt description="**Computer use** · Install to GitHub" actions={["copy", "cursor"]}>
 Install the Actual AI Analyzer GitHub App on my GitHub organization ORG for the repositories REPO, following "Install from Actual AI" in `https://docs.actual.ai/analyzer/install.md`.
 
 - Start at `https://app.actual.ai`, not on GitHub: an install started on GitHub isn't linked to Actual AI.
@@ -106,7 +106,7 @@ Next, [add the Enforce Checks ruleset](/analyzer/adr-enforce-ruleset).
 
 ## Add a repository later
 
-<Prompt description="**Computer use** · Add one repository" actions={["copy", "cursor"]}>
+<Prompt description="**Computer use** · Grant repository access" actions={["copy", "cursor"]}>
 Give the Actual AI Analyzer GitHub App access to ORG/REPO and add it in Actual AI, following "Add a repository later" in `https://docs.actual.ai/analyzer/install.md`. Use a browser signed in as an owner of ORG. In ORG's Settings, under Third-party Access, click GitHub Apps, then Configure next to "Actual AI Analyzer" (not an app whose name adds "Staging"), add only ORG/REPO under Repository access and click Save. Leave the other repositories as they are. Then add it in Actual AI with "Add repositories". Done when the installation lists ORG/REPO and Actual AI's Settings → Repositories lists it. Report what you saw.
 </Prompt>
 
@@ -160,7 +160,7 @@ When the installation uses **Only select repositories**, give it the repository 
 
 ## Check the install
 
-<Prompt description="**Terminal** · Check the install" actions={["copy", "cursor"]}>
+<Prompt description="**Terminal** · Verify on GitHub" actions={["copy", "cursor"]}>
 Check that the Actual AI Analyzer GitHub App is installed on ORG and reaches REPO, following "Check the install" in `https://docs.actual.ai/analyzer/install.md`. Run the `gh api --paginate orgs/ORG/installations` command from that section exactly as written. If it answers 403, ask me before running `gh auth refresh -h github.com -s admin:org`. If you can drive a browser, also open REPO's Settings, then GitHub Apps under Integrations, and check Actual AI Analyzer is listed. Change nothing. Report the installation id, whether it covers all repositories or selected ones, and whether REPO is listed.
 </Prompt>
 

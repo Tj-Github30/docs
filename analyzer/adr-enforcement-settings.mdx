@@ -23,7 +23,7 @@ What fails the check is set per repository in Actual AI, under [Settings → Rep
 
 ## Merge queues
 
-<Prompt description="**Terminal** · Check for a merge queue" actions={["copy", "cursor"]}>
+<Prompt description="**Terminal** · Detect a merge queue" actions={["copy", "cursor"]}>
 Check whether ORG/REPO uses a merge queue, following "Merge queues" in `https://docs.actual.ai/analyzer/adr-enforcement-settings.md`. Find the default branch with `gh api repos/ORG/REPO --jq .default_branch`, then run `gh api repos/ORG/REPO/rules/branches/BRANCH --jq '.[].type'` with it. If merge_queue is listed, the Enforce Checks ruleset already covers merge queue entries and needs no other setting. Change nothing. Report whether the branch has a merge queue.
 </Prompt>
 
