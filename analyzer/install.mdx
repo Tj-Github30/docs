@@ -122,13 +122,13 @@ Next, [add the Enforce Checks ruleset](/analyzer/adr-enforce-ruleset).
 ## Add a repository later
 
 <Prompt description="Give the app one more repository." actions={["copy", "cursor"]}>
-Give the Actual AI Analyzer GitHub App access to ORG/REPO and add it in Actual AI, following "Add a repository later" in `https://docs.actual.ai/analyzer/install.md`. Use a browser signed in as an owner of ORG. Open `https://github.com/organizations/ORG/settings/installations`, click Configure next to "Actual AI Analyzer" (not an app whose name adds "Staging"), add only ORG/REPO under Repository access and click Save. Leave the other repositories as they are. Then add it in Actual AI with "Add repositories". Done when the installation lists ORG/REPO and Actual AI's Settings → Repositories lists it. Report what you saw.
+Give the Actual AI Analyzer GitHub App access to ORG/REPO and add it in Actual AI, following "Add a repository later" in `https://docs.actual.ai/analyzer/install.md`. Use a browser signed in as an owner of ORG. In ORG's Settings, under Third-party Access, click GitHub Apps, then Configure next to "Actual AI Analyzer" (not an app whose name adds "Staging"), add only ORG/REPO under Repository access and click Save. Leave the other repositories as they are. Then add it in Actual AI with "Add repositories". Done when the installation lists ORG/REPO and Actual AI's Settings → Repositories lists it. Report what you saw.
 </Prompt>
 
 <Accordion title="Show the prompt">
 
 ```text wrap
-Give the Actual AI Analyzer GitHub App access to ORG/REPO and add it in Actual AI, following "Add a repository later" in `https://docs.actual.ai/analyzer/install.md`. Use a browser signed in as an owner of ORG. Open `https://github.com/organizations/ORG/settings/installations`, click Configure next to "Actual AI Analyzer" (not an app whose name adds "Staging"), add only ORG/REPO under Repository access and click Save. Leave the other repositories as they are. Then add it in Actual AI with "Add repositories". Done when the installation lists ORG/REPO and Actual AI's Settings → Repositories lists it. Report what you saw.
+Give the Actual AI Analyzer GitHub App access to ORG/REPO and add it in Actual AI, following "Add a repository later" in `https://docs.actual.ai/analyzer/install.md`. Use a browser signed in as an owner of ORG. In ORG's Settings, under Third-party Access, click GitHub Apps, then Configure next to "Actual AI Analyzer" (not an app whose name adds "Staging"), add only ORG/REPO under Repository access and click Save. Leave the other repositories as they are. Then add it in Actual AI with "Add repositories". Done when the installation lists ORG/REPO and Actual AI's Settings → Repositories lists it. Report what you saw.
 ```
 
 </Accordion>
@@ -137,11 +137,11 @@ When the installation uses **Only select repositories**, give it the repository 
 
 <Steps>
   <Step title="Open the organization's settings">
-    Open your organization's page, such as `https://github.com/ORG`, and click **Settings**.
+    On GitHub, open your organization's page and click **Settings**.
 
     ![The organization's Settings tab](/images/analyzer/org-settings-tab.png)
 
-    In the sidebar, under **Third-party Access**, click **GitHub Apps**. You can also open `https://github.com/organizations/ORG/settings/installations` directly.
+    In the sidebar, under **Third-party Access**, click **GitHub Apps**.
 
     ![GitHub Apps under Third-party Access in the organization's sidebar](/images/analyzer/org-installed-apps-nav.png)
   </Step>
@@ -184,18 +184,18 @@ When the installation uses **Only select repositories**, give it the repository 
 ## Check the install
 
 <Prompt description="Check the app is installed and reaches the repository." actions={["copy", "cursor"]}>
-Check that the Actual AI Analyzer GitHub App is installed on ORG and reaches REPO, following "Check the install" in `https://docs.actual.ai/analyzer/install.md`. Run the `gh api --paginate orgs/ORG/installations` command from that section exactly as written. If it answers 403, ask me before running `gh auth refresh -h github.com -s admin:org`. If you can drive a browser, also open `https://github.com/ORG/REPO/settings/installations`. Change nothing. Report the installation id, whether it covers all repositories or selected ones, and whether REPO is listed.
+Check that the Actual AI Analyzer GitHub App is installed on ORG and reaches REPO, following "Check the install" in `https://docs.actual.ai/analyzer/install.md`. Run the `gh api --paginate orgs/ORG/installations` command from that section exactly as written. If it answers 403, ask me before running `gh auth refresh -h github.com -s admin:org`. If you can drive a browser, also open REPO's Settings, then GitHub Apps under Integrations, and check Actual AI Analyzer is listed. Change nothing. Report the installation id, whether it covers all repositories or selected ones, and whether REPO is listed.
 </Prompt>
 
 <Accordion title="Show the prompt">
 
 ```text wrap
-Check that the Actual AI Analyzer GitHub App is installed on ORG and reaches REPO, following "Check the install" in `https://docs.actual.ai/analyzer/install.md`. Run the `gh api --paginate orgs/ORG/installations` command from that section exactly as written. If it answers 403, ask me before running `gh auth refresh -h github.com -s admin:org`. If you can drive a browser, also open `https://github.com/ORG/REPO/settings/installations`. Change nothing. Report the installation id, whether it covers all repositories or selected ones, and whether REPO is listed.
+Check that the Actual AI Analyzer GitHub App is installed on ORG and reaches REPO, following "Check the install" in `https://docs.actual.ai/analyzer/install.md`. Run the `gh api --paginate orgs/ORG/installations` command from that section exactly as written. If it answers 403, ask me before running `gh auth refresh -h github.com -s admin:org`. If you can drive a browser, also open REPO's Settings, then GitHub Apps under Integrations, and check Actual AI Analyzer is listed. Change nothing. Report the installation id, whether it covers all repositories or selected ones, and whether REPO is listed.
 ```
 
 </Accordion>
 
-From the repository, open **Settings**, or `https://github.com/ORG/REPO/settings/installations` directly.
+On the repository's page on GitHub, click **Settings**.
 
 ![The repository's Settings tab](/images/analyzer/repo-settings-tab.png)
 
@@ -222,7 +222,7 @@ gh api --paginate orgs/ORG/installations \
 
 It prints one line with the installation's `id` and its `repository_selection`, `all` or `selected`. No line means the app isn't installed on `ORG`. If GitHub answers `403`, run `gh auth refresh -h github.com -s admin:org` and try again.
 
-The organization's audit log records each change. Open `https://github.com/organizations/ORG/settings/audit-log` and search `action:integration_installation`:
+The organization's audit log records each change. In your organization's **Settings**, under **Archive**, click **Logs**, then **Audit log**, and search `action:integration_installation`:
 
 | Entry | When |
 |---|---|

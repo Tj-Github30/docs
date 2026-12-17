@@ -21,7 +21,7 @@ Turn off the Enforce Checks ruleset on ORG/REPO without deleting it, following "
 
 </Accordion>
 
-For each repository with the Enforce Checks ruleset, open `https://github.com/ORG/REPO/settings/rules`, click **Enforce Checks**, set **Enforcement status** to **Disabled** and click **Save changes**. The ruleset stays, so you can set it back to **Active** after installing again.
+For each repository with the Enforce Checks ruleset, open its **Settings → Rulesets → Rulesets** on GitHub, click **Enforce Checks**, set **Enforcement status** to **Disabled** and click **Save changes**. The ruleset stays, so you can set it back to **Active** after installing again.
 
 Or disable it from a terminal. First find the ruleset's id:
 
@@ -69,7 +69,7 @@ This works only when the installation uses **Only select repositories**. With **
 
 <Steps>
   <Step title="Open the installation">
-    Open `https://github.com/organizations/ORG/settings/installations` and click **Configure** next to **Actual AI Analyzer**.
+    In your organization's **Settings** on GitHub, under **Third-party Access**, click **GitHub Apps**, then **Configure** next to **Actual AI Analyzer**.
   </Step>
   <Step title="Remove the repository">
     Under **Repository access**, find the repository in the list and click the remove button (**×**) at the end of its row. The count goes down by one.
@@ -112,7 +112,7 @@ Write down the repositories under **Repository access** before you start, so you
 
 <Steps>
   <Step title="Open the installation">
-    Open `https://github.com/organizations/ORG/settings/installations` and click **Configure** next to **Actual AI Analyzer**.
+    In your organization's **Settings** on GitHub, under **Third-party Access**, click **GitHub Apps**, then **Configure** next to **Actual AI Analyzer**.
   </Step>
   <Step title="Uninstall">
     Scroll to **Danger zone** and click **Uninstall**.
