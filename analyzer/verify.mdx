@@ -5,6 +5,32 @@ description: Open a test pull request and confirm Actual AI Analyzer comments on
 
 A test pull request shows the whole setup working: the app reaches the repository, Actual AI reviews it, and the ruleset requires the check. Run this after [installing the app](/analyzer/install) and [adding the ruleset](/analyzer/adr-enforce-ruleset).
 
+## Run a test pull request
+
+<Prompt description="Verify the setup with a test pull request." actions={["copy", "cursor"]}>
+Verify the Actual AI Analyzer setup on ORG/REPO, following "Run a test pull request" in `https://docs.actual.ai/analyzer/verify.md`.
+
+1. In a clone of ORG/REPO, run the commands in "Open a test pull request" to open a pull request with one new Markdown file and "do not merge" in its title.
+2. Wait for the actual-ai-analyzer comment, then run `gh pr checks --required --watch`.
+3. Close the pull request with `gh pr close --delete-branch`. Never merge it.
+
+Report the comment's Status and Results, and the Actual ADR Enforce check's result. If the check doesn't appear, follow "When the check doesn't appear" on the same page.
+</Prompt>
+
+<Accordion title="Show the prompt">
+
+```text wrap
+Verify the Actual AI Analyzer setup on ORG/REPO, following "Run a test pull request" in `https://docs.actual.ai/analyzer/verify.md`.
+
+1. In a clone of ORG/REPO, run the commands in "Open a test pull request" to open a pull request with one new Markdown file and "do not merge" in its title.
+2. Wait for the actual-ai-analyzer comment, then run `gh pr checks --required --watch`.
+3. Close the pull request with `gh pr close --delete-branch`. Never merge it.
+
+Report the comment's Status and Results, and the Actual ADR Enforce check's result. If the check doesn't appear, follow "When the check doesn't appear" on the same page.
+```
+
+</Accordion>
+
 <Steps>
   <Step title="Open a test pull request">
     Open a pull request against the default branch with a small change, such as one new Markdown file, and put "do not merge" in its title. With the GitHub CLI, from a clone of the repository:
@@ -20,14 +46,22 @@ A test pull request shows the whole setup working: the app reaches the repositor
       --title "test: Actual ADR Enforce (do not merge)" \
       --body "Checks the Actual AI Analyzer setup."
     ```
+
+    ![A test pull request on actual-software/actual-cli](/images/analyzer/verify-test-pr.png)
   </Step>
   <Step title="Read the comment">
     Within about a minute, **actual-ai-analyzer**, marked **Bot**, comments **ADR Enforce** on the pull request with **Status: Analysis complete** and the results, and says how many of the repository's decisions it considered. A change as small as one new Markdown file usually reads **Results: No breaches**; anything else, see [When the check fails](#when-the-check-fails).
+
+    ![The ADR Enforce comment from actual-ai-analyzer](/images/analyzer/verify-comment.png)
   </Step>
   <Step title="Read the check">
     In the checks box at the bottom of the pull request, **Actual ADR Enforce** passes with "No breach open" and a **Required** badge. The badge means the Enforce Checks ruleset applies.
 
+    ![Actual ADR Enforce passed, with the Required badge](/images/analyzer/verify-check-required.png)
+
     On the **Checks** tab, under **Actual AI Analyzer**, **Actual ADR Enforce** reads "succeeded" and "No breach open". **View more details on Actual AI Analyzer** opens the review in Actual AI.
+
+    ![The Actual ADR Enforce check details on the Checks tab](/images/analyzer/verify-check-details.png)
 
     From a terminal:
 
@@ -48,6 +82,18 @@ A test pull request shows the whole setup working: the app reaches the repositor
 
 ## When the check doesn't appear
 
+<Prompt description="Find out why the check is missing." actions={["copy", "cursor"]}>
+The Actual ADR Enforce check doesn't appear on pull requests in ORG/REPO. Diagnose it with "When the check doesn't appear" in `https://docs.actual.ai/analyzer/verify.md:` check each row of that table in order, using `gh` where you can and a browser for Actual AI. Ask me before you turn off the ruleset or change repository access. Report which row matches and what you saw.
+</Prompt>
+
+<Accordion title="Show the prompt">
+
+```text wrap
+The Actual ADR Enforce check doesn't appear on pull requests in ORG/REPO. Diagnose it with "When the check doesn't appear" in `https://docs.actual.ai/analyzer/verify.md:` check each row of that table in order, using `gh` where you can and a browser for Actual AI. Ask me before you turn off the ruleset or change repository access. Report which row matches and what you saw.
+```
+
+</Accordion>
+
 While the ruleset is **Active** and the check is missing, no pull request can merge to the default branch. Check these in order:
 
 | What you see | What to do |
@@ -59,5 +105,17 @@ While the ruleset is **Active** and the check is missing, no pull request can me
 To unblock merges while you look, [turn off the ruleset](/analyzer/uninstall#turn-off-the-ruleset-first), and set it back to **Active** once the check appears.
 
 ## When the check fails
+
+<Prompt description="Fix a pull request the check fails." actions={["copy", "cursor"]}>
+The Actual ADR Enforce check failed on pull request NUMBER in ORG/REPO. Following "When the check fails" in `https://docs.actual.ai/analyzer/verify.md`, read the actual-ai-analyzer "ADR Enforce" comment with `gh pr view NUMBER --comments`. For each breach, name its decision, policy and file, then change the code so it follows the decision, and push. Don't change the decision or turn off the ruleset to make the check pass; if you think the decision is wrong, tell me instead.
+</Prompt>
+
+<Accordion title="Show the prompt">
+
+```text wrap
+The Actual ADR Enforce check failed on pull request NUMBER in ORG/REPO. Following "When the check fails" in `https://docs.actual.ai/analyzer/verify.md`, read the actual-ai-analyzer "ADR Enforce" comment with `gh pr view NUMBER --comments`. For each breach, name its decision, policy and file, then change the code so it follows the decision, and push. Don't change the decision or turn off the ruleset to make the check pass; if you think the decision is wrong, tell me instead.
+```
+
+</Accordion>
 
 **Actual ADR Enforce** fails when the pull request breaches one of the repository's decisions at or above the repository's **Severity**. The **ADR Enforce** comment lists each breach with its severity, decision, policy and file. Change the code to follow the decision, or update the decision in Actual AI if it no longer holds, then push again; the check runs on each new commit.

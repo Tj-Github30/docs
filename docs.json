@@ -72,8 +72,20 @@
           {
             "group": "Configuration",
             "pages": [
-              "analyzer/adr-enforce-ruleset",
-              "analyzer/verify"
+              {
+                "group": "Enforce Checks ruleset",
+                "pages": [
+                  "analyzer/adr-enforce-ruleset",
+                  "analyzer/adr-enforce-ruleset-cli"
+                ]
+              },
+              {
+                "group": "ADR Enforce check",
+                "pages": [
+                  "analyzer/adr-enforcement-settings",
+                  "analyzer/verify"
+                ]
+              }
             ]
           }
         ]
