@@ -9,7 +9,7 @@ You need to be an owner of the GitHub organization, and an admin of each reposit
 
 ## Turn off the ruleset first
 
-<Prompt description="Turn off the ruleset without deleting it." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal:** turn off the Enforce Checks ruleset without deleting it. Needs repository admin." actions={["copy", "cursor"]}>
 Turn off the Enforce Checks ruleset on ORG/REPO without deleting it, following "Turn off the ruleset first" in `https://docs.actual.ai/analyzer/uninstall.md`. Run the two commands in that section in order. If the first prints nothing or more than one id, stop and tell me. Don't change any other ruleset. Done when the second command prints "enforcement": "disabled" for the ruleset named Enforce Checks.
 </Prompt>
 
@@ -43,7 +43,7 @@ It prints `{"enforcement":"disabled","name":"Enforce Checks"}`.
 
 ## Remove one repository
 
-<Prompt description="Remove the app from one repository." actions={["copy", "cursor"]}>
+<Prompt description="**Computer use:** remove the app from one repository. Asks you to confirm first." actions={["copy", "cursor"]}>
 Remove ORG/REPO from the Actual AI Analyzer installation, following "Remove one repository" in `https://docs.actual.ai/analyzer/uninstall.md`. Ask me to confirm before you remove anything.
 
 1. Turn off the repository's Enforce Checks ruleset, as "Turn off the ruleset first" on that page shows.
@@ -84,7 +84,7 @@ This works only when the installation uses **Only select repositories**. With **
 
 ## Uninstall from the organization
 
-<Prompt description="Uninstall the app from the organization." actions={["copy", "cursor"]}>
+<Prompt description="**Computer use:** uninstall the app from the organization. Asks you to confirm first." actions={["copy", "cursor"]}>
 Uninstall the Actual AI Analyzer GitHub App from ORG, following "Uninstall from the organization" in `https://docs.actual.ai/analyzer/uninstall.md`. It removes the app from every repository and can't be undone, so ask me to confirm first.
 
 1. List the repositories the installation reaches and give me the list.
@@ -137,7 +137,7 @@ To keep the app installed but stop it for a while, click **Suspend** in the same
 
 ## Disconnect without uninstalling
 
-<Prompt description="Disconnect the organization in Actual AI only." actions={["copy", "cursor"]}>
+<Prompt description="**Computer use:** disconnect the organization in Actual AI only. Asks you to confirm first." actions={["copy", "cursor"]}>
 Disconnect the GitHub organization ORG from my Actual AI organization without uninstalling the app, following "Disconnect without uninstalling" in `https://docs.actual.ai/analyzer/uninstall.md`. Ask me to confirm first.
 
 1. Turn off the Enforce Checks ruleset on each repository that has one.
@@ -163,7 +163,7 @@ Report what Settings → Integrations shows afterwards.
 
 ## Install again
 
-<Prompt description="Reinstall the app and turn the rulesets back on." actions={["copy", "cursor"]}>
+<Prompt description="**Computer use:** reinstall the app, then turn the rulesets back on." actions={["copy", "cursor"]}>
 Reinstall the Actual AI Analyzer GitHub App on ORG, following "Install again" in `https://docs.actual.ai/analyzer/uninstall.md` and then `https://docs.actual.ai/analyzer/install.md`. If Settings → Integrations shows ORG with a Disconnected tag, click Reconnect, not Connect GitHub. Once each repository is added in Actual AI again, set each Enforce Checks ruleset you turned off back to Active, then verify each repository with `https://docs.actual.ai/analyzer/verify.md`.
 </Prompt>
 

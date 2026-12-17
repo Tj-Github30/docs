@@ -1,5 +1,6 @@
 ---
 title: ADR Enforcement settings
+sidebarTitle: Set mode and severity
 description: Choose per repository whether Actual AI reviews pull requests and which breaches fail the Actual ADR Enforce check, and how the check works with merge queues.
 ---
 
@@ -7,7 +8,7 @@ The [Enforce Checks ruleset](/analyzer/adr-enforce-ruleset) decides whether a pu
 
 ## Settings in Actual AI
 
-<Prompt description="Read or change a repository's ADR Enforcement." actions={["copy", "cursor"]}>
+<Prompt description="**Computer use:** read a repository's Mode and Severity in Actual AI. Changes them only if you ask." actions={["copy", "cursor"]}>
 Check the ADR Enforcement settings for REPO in Actual AI, following "Settings in Actual AI" in `https://docs.actual.ai/analyzer/adr-enforcement-settings.md`. In a browser signed in to `https://app.actual.ai` as an owner or admin, open Settings → Repositories, choose REPO and read its ADR Enforcement section. Report its Mode and Severity. Change them only if I asked, and only to a choice that page lists.
 </Prompt>
 
@@ -30,7 +31,7 @@ What fails the check is set per repository in Actual AI, under [Settings → Rep
 
 ## Merge queues
 
-<Prompt description="Check whether the repository uses a merge queue." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal, read-only:** check whether the default branch uses a merge queue." actions={["copy", "cursor"]}>
 Check whether ORG/REPO uses a merge queue, following "Merge queues" in `https://docs.actual.ai/analyzer/adr-enforcement-settings.md`. Find the default branch with `gh api repos/ORG/REPO --jq .default_branch`, then run `gh api repos/ORG/REPO/rules/branches/BRANCH --jq '.[].type'` with it. If merge_queue is listed, the Enforce Checks ruleset already covers merge queue entries and needs no other setting. Change nothing. Report whether the branch has a merge queue.
 </Prompt>
 

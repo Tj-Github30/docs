@@ -73,7 +73,7 @@
             "group": "Configuration",
             "pages": [
               {
-                "group": "Enforce Checks ruleset",
+                "group": "ADR Enforce ruleset",
                 "pages": [
                   "analyzer/adr-enforce-ruleset",
                   "analyzer/adr-enforce-ruleset-cli"

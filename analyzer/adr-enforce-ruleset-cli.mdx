@@ -1,6 +1,6 @@
 ---
 title: Add the ruleset with the GitHub CLI
-sidebarTitle: Add it with the GitHub CLI
+sidebarTitle: Create with the GitHub CLI
 description: Create the Enforce Checks ruleset with one GitHub CLI command, and check it's in force.
 ---
 
@@ -8,7 +8,7 @@ The command below makes the same ruleset as [Add the ruleset on GitHub](/analyze
 
 ## Create the ruleset
 
-<Prompt description="Add the ruleset from a terminal." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal:** create the ruleset with one `gh` command. Needs repository admin." actions={["copy", "cursor"]}>
 Add the Enforce Checks ruleset to ORG/REPO with the GitHub CLI, following "Create the ruleset" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset-cli.md`.
 
 1. Check that the app reaches the repository and it's added in Actual AI, as `https://docs.actual.ai/analyzer/install.md` shows. If not, stop and tell me.
@@ -68,7 +68,7 @@ GitHub answers with the new ruleset, including its `id`. If the repository alrea
 
 ## Check the ruleset
 
-<Prompt description="Check the ruleset is in force." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal, read-only:** check the ruleset is in force on the default branch." actions={["copy", "cursor"]}>
 Check that the Enforce Checks ruleset is in force on ORG/REPO, following "Check the ruleset" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset-cli.md`. Find the default branch with `gh api repos/ORG/REPO --jq .default_branch`, then run that section's command with it in place of main. Change nothing. Report pass if the output includes context "Actual ADR Enforce" with integration_id 858478, and fail otherwise.
 </Prompt>
 

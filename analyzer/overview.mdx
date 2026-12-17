@@ -14,7 +14,7 @@ Set it up in this order. Each step ends with the result to expect before you go 
 
 ## What you need
 
-<Prompt description="Check the prerequisites before you start." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal, read-only:** check your GitHub role on the organization and on each repository." actions={["copy", "cursor"]}>
 Check that I can set up the Actual AI Analyzer GitHub App, following "What you need" in `https://docs.actual.ai/analyzer/overview.md`. My GitHub organization is ORG and the repositories are REPO; ask me for them if I haven't said.
 
 1. Run `gh auth status` and note the signed-in account.
@@ -45,7 +45,7 @@ Change nothing. Report each check as pass or fail, and what to fix for each fail
 
 ## Reference values
 
-<Prompt description="Confirm the app's values against GitHub." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal, read-only:** confirm the app ID on GitHub is `858478`." actions={["copy", "cursor"]}>
 Read "Reference values" in `https://docs.actual.ai/analyzer/overview.md`. Run `gh api apps/actual-ai-analyzer --jq .id` and confirm it prints 858478. Use the values on that page exactly as written in every later step, especially the check name `Actual ADR Enforce` and the app ID 858478. Change nothing, and report whether the app ID matched.
 </Prompt>
 
@@ -71,7 +71,7 @@ The same for every organization. Use them exactly as written.
 
 ## Permissions
 
-<Prompt description="Compare the app's permissions with this list." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal, read-only:** compare the app's permissions on GitHub with this list." actions={["copy", "cursor"]}>
 Run `gh api apps/actual-ai-analyzer --jq .permissions` and compare the result with "Permissions" in `https://docs.actual.ai/analyzer/overview.md:` checks, contents, issues and pull_requests are write; statuses, merge_queues, metadata and emails are read. Change nothing. Report any difference, and tell me to stop before installing if there is one.
 </Prompt>
 
@@ -93,7 +93,7 @@ GitHub lists these on the install page, and the app asks for nothing else.
 
 ## Set it up with a coding agent
 
-<Prompt description="Set up Actual AI Analyzer end to end." actions={["copy", "cursor"]}>
+<Prompt description="**Computer use and terminal:** run the whole setup page by page. Needs a browser signed in as a GitHub organization owner." actions={["copy", "cursor"]}>
 Set up the Actual AI Analyzer GitHub App for my GitHub organization ORG and the repositories REPO; ask me for them if I haven't said. Follow these pages in order, and read each one as Markdown before you act:
 
 1. `https://docs.actual.ai/analyzer/overview.md`, checking "What you need"

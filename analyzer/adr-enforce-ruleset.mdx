@@ -1,6 +1,6 @@
 ---
 title: Add the Enforce Checks ruleset
-sidebarTitle: Add it on GitHub
+sidebarTitle: Create in GitHub settings
 description: Add a GitHub ruleset that blocks merges to the default branch until Actual AI Analyzer reports the Actual ADR Enforce check as passing.
 ---
 
@@ -10,7 +10,7 @@ Add it after the app is [installed](/analyzer/install) on the repository and the
 
 ## The settings
 
-<Prompt description="Check an existing ruleset against these settings." actions={["copy", "cursor"]}>
+<Prompt description="**Terminal, read-only:** check an existing ruleset against this table." actions={["copy", "cursor"]}>
 Check whether ORG/REPO's Enforce Checks ruleset matches "The settings" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset.md`. Run `gh api "repos/ORG/REPO/rulesets?includes_parents=false"` to find the ruleset named Enforce Checks, then `gh api repos/ORG/REPO/rulesets/ID` with its id. It should have: enforcement "active"; no bypass actors; target ~DEFAULT_BRANCH; one rule, of type required_status_checks, with context "Actual ADR Enforce", integration_id 858478, strict_required_status_checks_policy false and do_not_enforce_on_create false. Change nothing. Report each difference.
 </Prompt>
 
@@ -39,7 +39,7 @@ Every other setting stays as GitHub leaves it, except the two **Branch lifecycle
 
 ## Add it on GitHub
 
-<Prompt description="Add the ruleset with a computer-use agent." actions={["copy", "cursor"]}>
+<Prompt description="**Computer use:** add the ruleset in GitHub's ruleset editor. Needs a browser signed in as a repository admin." actions={["copy", "cursor"]}>
 Add the Enforce Checks ruleset to ORG/REPO in a browser, following every step of "Add it on GitHub" in `https://docs.actual.ai/analyzer/adr-enforce-ruleset.md`. Use a browser signed in as an admin of ORG/REPO, and do the steps in order. Leave every setting the page doesn't name as GitHub leaves it, except the two Branch lifecycle rules, which you uncheck. Set the check's source to Actual AI Analyzer, not Any source. Before you click Create, compare the page with the table in "The settings" and tell me any difference. Done when GitHub shows "Ruleset created" with an Active badge. If you can't drive a browser, follow `https://docs.actual.ai/analyzer/adr-enforce-ruleset-cli.md` instead.
 </Prompt>
 
